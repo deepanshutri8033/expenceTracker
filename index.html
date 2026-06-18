@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker — Personal Finance Dashboard</title>
+    <!-- Meta Description for SEO -->
+    <meta name="description"
+        content="Manage your personal finances, track daily expenses and incomes, analyze budgets, and view category breakdowns in one visual dashboard.">
+
+    <!-- Google Fonts: Inter or Roboto, let's use Outfit/Inter combination for maximum premium feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo-wrapper">
+                <div class="logo">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round" class="logo-icon">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                        <line x1="9" y1="9" x2="15" y2="9" />
+                        <line x1="9" y1="13" x2="15" y2="13" />
+                        <line x1="9" y1="17" x2="13" y2="17" />
+                    </svg>
+                    <span>Expense Tracker</span>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <!-- Theme Toggle Button -->
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Light/Dark Theme">
+                    <!-- Moon icon (shows in light mode to switch to dark) -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" class="icon-moon">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                    <!-- Sun icon (shows in dark mode to switch to light) -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" class="icon-sun">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                </button>
+
+                <div class="nav-links">
+                    <a href="#dashboard" class="nav-link active">Dashboard</a>
+                    <a href="#history-section" class="nav-link">Reports</a>
+                    <a href="#settings-modal" class="nav-link" id="settings-link">Settings</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="main-content" id="dashboard">
+        <div class="dashboard-container">
+
+            <!-- Key Stats Cards Row -->
+            <div class="stats-grid">
+                <!-- Total Income Card -->
+                <div class="stat-card" id="card-income">
+                    <div class="stat-info">
+                        <span class="stat-label">Total Income</span>
+                        <h2 class="stat-value text-income" id="total-income">₹0.00</h2>
+                    </div>
+                    <div class="stat-icon-bg bg-income">
+                        <!-- Upward Trend Chart Icon -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            class="stat-icon text-income">
+                            <path d="M23 6l-9.5 9.5-5-5L1 18" />
+                            <polyline points="17 6 23 6 23 12" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Total Expenses Card -->
+                <div class="stat-card" id="card-expenses">
+                    <div class="stat-info">
+                        <span class="stat-label">Total Expenses</span>
+                        <h2 class="stat-value text-expense" id="total-expenses">₹0.00</h2>
+                    </div>
+                    <div class="stat-icon-bg bg-expense">
+                        <!-- Shopping Cart / Downward Icon -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            class="stat-icon text-expense">
+                            <circle cx="9" cy="21" r="1" />
+                            <circle cx="20" cy="21" r="1" />
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Total Balance Card -->
+                <div class="stat-card" id="card-balance">
+                    <div class="stat-info">
+                        <span class="stat-label">Total Balance</span>
+                        <h2 class="stat-value text-balance" id="total-balance">₹0.00</h2>
+                    </div>
+                    <div class="stat-icon-bg bg-balance">
+                        <!-- Bank Icon -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            class="stat-icon text-balance">
+                            <line x1="3" y1="22" x2="21" y2="22" />
+                            <line x1="6" y1="18" x2="6" y2="11" />
+                            <line x1="10" y1="18" x2="10" y2="11" />
+                            <line x1="14" y1="18" x2="14" y2="11" />
+                            <line x1="18" y1="18" x2="18" y2="11" />
+                            <polygon points="12 2 20 7 4 7" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two-Column Action Layout -->
+            <div class="dashboard-grid">
+                <!-- Column 1: Add Transaction -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" class="header-icon">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="12" y1="8" x2="12" y2="16" />
+                                <line x1="8" y1="12" x2="16" y2="12" />
+                            </svg>
+                            Add Transaction
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <!-- Income/Expense Tab Toggle -->
+                        <div class="tab-toggle-container">
+                            <button type="button" class="tab-btn active" id="tab-income"
+                                data-type="income">Income</button>
+                            <button type="button" class="tab-btn" id="tab-expense" data-type="expense">Expense</button>
+                        </div>
+
+                        <form id="transaction-form" novalidate>
+                            <div class="form-group">
+                                <label for="tx-description">Description</label>
+                                <input type="text" id="tx-description" placeholder="Rent, Salary, Dinner..." required>
+                                <span class="error-msg" id="desc-error">Please enter a description</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tx-amount">Amount (₹)</label>
+                                <input type="number" id="tx-amount" min="0.01" step="0.01" placeholder="0.00" required>
+                                <span class="error-msg" id="amount-error">Please enter a valid amount greater than
+                                    0</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tx-category">Category</label>
+                                <select id="tx-category" required>
+                                    <option value="" disabled selected>Select category</option>
+                                    <!-- Options populated by JS depending on type -->
+                                </select>
+                                <span class="error-msg" id="category-error">Please select a category</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-add" id="btn-submit-tx">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" class="btn-check-icon">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                                Add Transaction
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Column 2: Expense Breakdown & Budgeting -->
+                <div class="dashboard-card">
+                    <div class="card-header header-flex">
+                        <h3 class="card-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" class="header-icon">
+                                <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                                <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                            </svg>
+                            Expense Breakdown
+                        </h3>
+                        <span class="badge badge-success" id="budget-badge">Within Budget</span>
+                    </div>
+                    <div class="card-body breakdown-body">
+                        <!-- Chart Area -->
+                        <div class="chart-section" id="chart-section">
+                            <!-- Empty State: No data available -->
+                            <div class="chart-empty-state" id="chart-empty">
+                                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.5" class="chart-empty-icon">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M12 2a10 10 0 0 1 10 10M12 12L22 12" />
+                                </svg>
+                                <p>No data available</p>
+                            </div>
+
+                            <!-- Dynamic SVG Chart Container -->
+                            <div class="chart-wrapper hide" id="chart-wrapper">
+                                <svg class="donut-chart" viewBox="0 0 42 42" id="donut-svg">
+                                    <circle class="donut-hole" cx="21" cy="21" r="15.915" fill="transparent"></circle>
+                                    <circle class="donut-ring" cx="21" cy="21" r="15.915" fill="transparent"
+                                        stroke="var(--bg-secondary)" stroke-width="3"></circle>
+                                    <!-- Dynamic segments injected here -->
+                                </svg>
+                                <div class="chart-center-text">
+                                    <span class="chart-center-val" id="chart-total-label">₹0</span>
+                                    <span class="chart-center-lbl">Total Expenses</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Legend/Breakdown list -->
+                        <div class="breakdown-list" id="breakdown-list">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <!-- Monthly Budget Progress -->
+                        <div class="budget-progress-container">
+                            <div class="budget-header">
+                                <span class="budget-label">Monthly Budget Progress</span>
+                                <span class="budget-percentage" id="budget-percentage-text">0%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="budget-progress-bar" style="width: 0%"></div>
+                            </div>
+                            <div class="budget-footer">
+                                <span class="budget-spent" id="budget-spent-text">₹0.00 spent</span>
+                                <span class="budget-limit-edit">
+                                    Limit: <span id="budget-limit-val">₹50,000</span>
+                                    <button class="btn-edit-budget" id="btn-edit-budget" aria-label="Edit Budget Limit">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                            <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                        </svg>
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction History Card -->
+            <div class="dashboard-card history-card" id="history-section">
+                <div class="card-header history-header">
+                    <h3 class="card-title">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" class="header-icon">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                            <polyline points="10 9 9 9 8 9" />
+                        </svg>
+                        History
+                    </h3>
+
+                    <!-- Filters and Search Toolbar -->
+                    <div class="toolbar">
+                        <!-- Search Bar -->
+                        <div class="search-wrapper">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" class="search-icon">
+                                <circle cx="11" cy="11" r="8" />
+                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                            </svg>
+                            <input type="text" id="search-input" placeholder="Search transactions...">
+                        </div>
+
+                        <!-- Type Filter -->
+                        <select id="filter-type">
+                            <option value="all">All Types</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+
+                        <!-- Category Filter -->
+                        <select id="filter-category">
+                            <option value="all">All Categories</option>
+                            <!-- Dynamic category list added by JS -->
+                        </select>
+
+                        <!-- Export Button -->
+                        <button class="btn btn-export" id="btn-export" title="Export as CSV">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" class="export-icon">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            <span>Export</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-body history-body">
+                    <!-- History Table -->
+                    <div class="table-container" id="table-container">
+                        <table class="history-table" id="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Transaction</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <!-- Populated dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Empty State for Search/Filter Results -->
+                    <div class="empty-state" id="table-empty-state">
+                        <div class="empty-icon-wrapper">
+                            <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5" class="empty-icon">
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <path
+                                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                            </svg>
+                        </div>
+                        <h4 class="empty-title">No transactions found</h4>
+                        <p class="empty-desc">Start tracking your finances by adding your first transaction above.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Budget Settings Modal -->
+    <div class="modal-overlay" id="budget-modal">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <h3>Set Monthly Budget</h3>
+                <button class="btn-close-modal" id="btn-close-modal" aria-label="Close Settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="budget-input">Monthly Budget Limit (₹)</label>
+                    <input type="number" id="budget-input" min="1" placeholder="50000" step="100">
+                    <span class="error-msg" id="budget-error">Please enter a valid budget limit (minimum ₹1)</span>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-outline" id="btn-cancel-budget">Cancel</button>
+                    <button class="btn btn-primary" id="btn-save-budget">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        class="logo-icon">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                        <line x1="9" y1="9" x2="15" y2="9" />
+                        <line x1="9" y1="13" x2="15" y2="13" />
+                        <line x1="9" y1="17" x2="13" y2="17" />
+                    </svg>
+                    <span>Expense Tracker</span>
+                </div>
+                <p class="footer-copy">© Prapti Jaiswal</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Help Center</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
