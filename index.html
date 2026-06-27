@@ -135,17 +135,17 @@
                     <div class="card-header">
                         <h3 class="card-title">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" class="header-icon">
+                                stroke-width="2" class="header-icon" id="form-card-icon">
                                 <circle cx="12" cy="12" r="10" />
                                 <line x1="12" y1="8" x2="12" y2="16" />
                                 <line x1="8" y1="12" x2="16" y2="12" />
                             </svg>
-                            Add Transaction
+                            <span id="form-card-title">Add Transaction</span>
                         </h3>
                     </div>
                     <div class="card-body">
                         <!-- Income/Expense Tab Toggle -->
-                        <div class="tab-toggle-container">
+                        <div class="tab-toggle-container" id="form-tab-container">
                             <button type="button" class="tab-btn active" id="tab-income"
                                 data-type="income">Income</button>
                             <button type="button" class="tab-btn" id="tab-expense" data-type="expense">Expense</button>
@@ -161,8 +161,7 @@
                             <div class="form-group">
                                 <label for="tx-amount">Amount (₹)</label>
                                 <input type="number" id="tx-amount" min="0.01" step="0.01" placeholder="0.00" required>
-                                <span class="error-msg" id="amount-error">Please enter a valid amount greater than
-                                    0</span>
+                                <span class="error-msg" id="amount-error">Please enter a valid amount greater than 0</span>
                             </div>
 
                             <div class="form-group">
@@ -174,14 +173,72 @@
                                 <span class="error-msg" id="category-error">Please select a category</span>
                             </div>
 
+                            <!-- Date Input -->
+                            <div class="form-group">
+                                <label for="tx-date">Date</label>
+                                <input type="date" id="tx-date" required>
+                                <span class="error-msg" id="date-error">Please select a valid date</span>
+                            </div>
+
+                            <!-- Payment Method Input -->
+                            <div class="form-group">
+                                <label for="tx-payment">Payment Method</label>
+                                <select id="tx-payment" required>
+                                    <option value="UPI" selected>UPI / Bank Transfer</option>
+                                    <option value="Card">Card</option>
+                                    <option value="Cash">Cash</option>
+                                </select>
+                                <span class="error-msg" id="payment-error">Please select a payment method</span>
+                            </div>
+
                             <button type="submit" class="btn btn-add" id="btn-submit-tx">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="2.5" class="btn-check-icon">
                                     <polyline points="20 6 9 17 4 12" />
                                 </svg>
-                                Add Transaction
+                                <span id="btn-submit-tx-text">Add Transaction</span>
+                            </button>
+                            
+                            <!-- Cancel Edit Button (hidden initially) -->
+                            <button type="button" class="btn btn-outline hide" id="btn-cancel-edit" style="width: 100%; margin-top: 12px; background-color: var(--bg-primary); border: 1px solid var(--border-color); color: var(--text-secondary);">
+                                Cancel Edit
                             </button>
                         </form>
+                    </div>
+                </div>
+
+                <!-- Financial Insights Card -->
+                <div class="dashboard-card" id="insights-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" class="header-icon">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                            Financial Insights
+                        </h3>
+                    </div>
+                    <div class="card-body insights-body" style="display: flex; flex-direction: column; gap: 16px;">
+                        <div class="insight-item">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                <span class="insight-label" style="font-size: 0.9rem; font-weight: 600; color: var(--text-primary);">Savings Rate</span>
+                                <span class="insight-value" id="savings-rate-val" style="font-size: 1.1rem; font-weight: 700; color: var(--color-income);">0%</span>
+                            </div>
+                            <div class="progress-bar-bg" style="height: 6px; margin-bottom: 4px;">
+                                <div class="progress-bar-fill" id="savings-progress-bar" style="width: 0%; background-color: var(--color-income);"></div>
+                            </div>
+                            <span class="insight-subtext" id="savings-rate-sub" style="font-size: 0.8rem; color: var(--text-secondary);">0% of income saved</span>
+                        </div>
+                        
+                        <div class="insight-item" style="border-top: 1px solid var(--border-color); padding-top: 16px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span class="insight-label" style="font-size: 0.9rem; font-weight: 600; color: var(--text-primary);">Daily Burn Rate</span>
+                                <span class="insight-value" id="burn-rate-val" style="font-size: 1.1rem; font-weight: 700; color: var(--color-expense);">₹0.00</span>
+                            </div>
+                            <span class="insight-subtext" id="burn-rate-sub" style="font-size: 0.8rem; color: var(--text-secondary);">Average daily spending this month</span>
+                        </div>
                     </div>
                 </div>
 
@@ -211,14 +268,9 @@
                                 <p>No data available</p>
                             </div>
 
-                            <!-- Dynamic SVG Chart Container -->
+                            <!-- Dynamic Chart Container (Chart.js) -->
                             <div class="chart-wrapper hide" id="chart-wrapper">
-                                <svg class="donut-chart" viewBox="0 0 42 42" id="donut-svg">
-                                    <circle class="donut-hole" cx="21" cy="21" r="15.915" fill="transparent"></circle>
-                                    <circle class="donut-ring" cx="21" cy="21" r="15.915" fill="transparent"
-                                        stroke="var(--bg-secondary)" stroke-width="3"></circle>
-                                    <!-- Dynamic segments injected here -->
-                                </svg>
+                                <canvas id="expense-chart" width="180" height="180"></canvas>
                                 <div class="chart-center-text">
                                     <span class="chart-center-val" id="chart-total-label">₹0</span>
                                     <span class="chart-center-lbl">Total Expenses</span>
@@ -298,6 +350,24 @@
                             <!-- Dynamic category list added by JS -->
                         </select>
 
+                        <!-- Sort Filter -->
+                        <select id="sort-by" title="Sort History">
+                            <option value="date-desc">Newest First</option>
+                            <option value="date-asc">Oldest First</option>
+                            <option value="amount-desc">Amount (High to Low)</option>
+                            <option value="amount-asc">Amount (Low to High)</option>
+                            <option value="desc-asc">Description (A-Z)</option>
+                            <option value="desc-desc">Description (Z-A)</option>
+                        </select>
+
+                        <!-- Toggle Advanced Filters -->
+                        <button class="btn btn-export" id="btn-toggle-filters" title="Advanced Filters" style="display: inline-flex; align-items: center; gap: 6px;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                            </svg>
+                            <span>Filters</span>
+                        </button>
+
                         <!-- Export Button -->
                         <button class="btn btn-export" id="btn-export" title="Export as CSV">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -306,8 +376,66 @@
                                 <polyline points="7 10 12 15 17 10" />
                                 <line x1="12" y1="15" x2="12" y2="3" />
                             </svg>
-                            <span>Export</span>
+                            <span>CSV</span>
                         </button>
+
+                        <button class="btn btn-export" id="btn-export-pdf" title="Export as PDF">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" class="export-icon">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                            </svg>
+                            <span>PDF</span>
+                        </button>
+
+                        <!-- Export Excel Button -->
+                        <button class="btn btn-export btn-excel-export" id="btn-export-excel" title="Export as Excel (.xlsx)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                <path d="M3 9h18M9 21V9"/>
+                            </svg>
+                            <span>Excel</span>
+                        </button>
+
+                        <!-- Import Excel Button -->
+                        <label class="btn btn-export btn-excel-import" id="label-import-excel" title="Import from Excel (.xlsx / .csv)" for="input-import-excel">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                            <span>Import</span>
+                        </label>
+                        <input type="file" id="input-import-excel" accept=".xlsx,.xls,.csv" style="display:none;">
+                    </div>
+
+                    <!-- Advanced Filters Panel -->
+                    <div class="advanced-filters-panel hide" id="advanced-filters-panel">
+                        <div class="adv-filter-grid">
+                            <div class="adv-filter-item">
+                                <label for="filter-start-date">Start Date</label>
+                                <input type="date" id="filter-start-date">
+                            </div>
+                            <div class="adv-filter-item">
+                                <label for="filter-end-date">End Date</label>
+                                <input type="date" id="filter-end-date">
+                            </div>
+                            <div class="adv-filter-item">
+                                <label for="filter-min-amount">Min Amount (₹)</label>
+                                <input type="number" id="filter-min-amount" placeholder="Min" min="0">
+                            </div>
+                            <div class="adv-filter-item">
+                                <label for="filter-max-amount">Max Amount (₹)</label>
+                                <input type="number" id="filter-max-amount" placeholder="Max" min="0">
+                            </div>
+                            <div class="adv-filter-item btn-reset-container">
+                                <button type="button" class="btn btn-reset-filters" id="btn-reset-filters">
+                                    Reset Filters
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -319,6 +447,7 @@
                                 <tr>
                                     <th>Transaction</th>
                                     <th>Category</th>
+                                    <th>Payment</th>
                                     <th>Date</th>
                                     <th>Amount</th>
                                     <th>Action</th>
@@ -349,11 +478,11 @@
         </div>
     </main>
 
-    <!-- Budget Settings Modal -->
+    <!-- Settings Modal -->
     <div class="modal-overlay" id="budget-modal">
-        <div class="modal-card glass-card">
+        <div class="modal-card glass-card" style="max-width: 500px;">
             <div class="modal-header">
-                <h3>Set Monthly Budget</h3>
+                <h3>Settings Hub</h3>
                 <button class="btn-close-modal" id="btn-close-modal" aria-label="Close Settings">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <line x1="18" y1="6" x2="6" y2="18" />
@@ -361,15 +490,73 @@
                     </svg>
                 </button>
             </div>
-            <div class="modal-body">
-                <div class="form-group">
-                    <label for="budget-input">Monthly Budget Limit (₹)</label>
-                    <input type="number" id="budget-input" min="1" placeholder="50000" step="100">
-                    <span class="error-msg" id="budget-error">Please enter a valid budget limit (minimum ₹1)</span>
+            
+            <!-- Modal Tabs -->
+            <div class="settings-tabs" style="display: flex; border-bottom: 1px solid var(--border-color); background-color: var(--bg-primary);">
+                <button class="settings-tab-btn active" data-target="tab-settings-budget" style="flex: 1; padding: 12px; border: none; background: transparent; font-family: var(--font-family); font-weight: 600; cursor: pointer; color: var(--text-secondary); border-bottom: 2px solid transparent; transition: var(--transition);">Budget</button>
+                <button class="settings-tab-btn" data-target="tab-settings-categories" style="flex: 1; padding: 12px; border: none; background: transparent; font-family: var(--font-family); font-weight: 600; cursor: pointer; color: var(--text-secondary); border-bottom: 2px solid transparent; transition: var(--transition);">Categories</button>
+                <button class="settings-tab-btn" data-target="tab-settings-data" style="flex: 1; padding: 12px; border: none; background: transparent; font-family: var(--font-family); font-weight: 600; cursor: pointer; color: var(--text-secondary); border-bottom: 2px solid transparent; transition: var(--transition);">Data Management</button>
+            </div>
+            
+            <div class="modal-body" style="padding: 24px; padding-top: 20px;">
+                <!-- Tab 1: Budget Settings -->
+                <div class="settings-tab-content" id="tab-settings-budget">
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="budget-input" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--text-secondary);">Monthly Budget Limit (₹)</label>
+                        <input type="number" id="budget-input" min="1" placeholder="50000" step="100" class="modal-input">
+                        <span class="error-msg" id="budget-error">Please enter a valid budget limit (minimum ₹1)</span>
+                    </div>
+                    <div class="modal-actions" style="display: flex; justify-content: flex-end; gap: 12px;">
+                        <button class="btn btn-outline" id="btn-cancel-budget">Cancel</button>
+                        <button class="btn btn-primary" id="btn-save-budget">Save Changes</button>
+                    </div>
                 </div>
-                <div class="modal-actions">
-                    <button class="btn btn-outline" id="btn-cancel-budget">Cancel</button>
-                    <button class="btn btn-primary" id="btn-save-budget">Save Changes</button>
+                
+                <!-- Tab 2: Category Settings -->
+                <div class="settings-tab-content hide" id="tab-settings-categories">
+                    <div class="category-manager-section">
+                        <!-- Toggle Income / Expense Categories in Settings -->
+                        <div class="tab-toggle-container" style="display: flex; background-color: var(--bg-primary); padding: 4px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 16px;">
+                            <button type="button" class="tab-btn active" id="settings-cat-income-btn" data-type="income" style="flex: 1; padding: 8px; border: none; background: transparent; font-family: var(--font-family); font-weight: 500; color: var(--text-secondary); border-radius: 6px; cursor: pointer; transition: var(--transition);">Income</button>
+                            <button type="button" class="tab-btn" id="settings-cat-expense-btn" data-type="expense" style="flex: 1; padding: 8px; border: none; background: transparent; font-family: var(--font-family); font-weight: 500; color: var(--text-secondary); border-radius: 6px; cursor: pointer; transition: var(--transition);">Expense</button>
+                        </div>
+                        
+                        <!-- List of current categories -->
+                        <div class="category-list-wrapper" id="settings-category-list" style="display: flex; flex-direction: column; gap: 8px; max-height: 180px; overflow-y: auto; padding-right: 4px;">
+                            <!-- Injected by JS -->
+                        </div>
+                        
+                        <!-- Add new category form -->
+                        <div class="add-category-input-group" style="display: flex; gap: 8px; margin-top: 16px;">
+                            <input type="text" id="new-category-input" placeholder="New category name..." class="modal-input">
+                            <button class="btn btn-primary" id="btn-add-category" style="padding: 10px 16px; font-size: 0.9rem;">Add</button>
+                        </div>
+                        <span class="error-msg" id="new-cat-error">Please enter a unique category name</span>
+                    </div>
+                </div>
+                
+                <!-- Tab 3: Data Management -->
+                <div class="settings-tab-content hide" id="tab-settings-data">
+                    <div class="data-mgmt-section" style="display: flex; flex-direction: column; gap: 16px;">
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.4;">Manage your data stored locally in your browser. These actions cannot be undone.</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <button class="btn btn-outline" id="btn-reset-demo" style="border: 1px solid var(--color-balance); color: var(--color-balance); background: transparent; width: 100%; justify-content: center;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px;">
+                                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                                </svg>
+                                Reset to Demo Data
+                            </button>
+                            
+                            <button class="btn btn-outline" id="btn-clear-all" style="border: 1px solid var(--color-expense); color: var(--color-expense); background: transparent; width: 100%; justify-content: center;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px;">
+                                    <polyline points="3 6 5 6 21 6"/>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                </svg>
+                                Clear All Data
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -398,6 +585,15 @@
             </div>
         </div>
     </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- External CDN Scripts: Chart.js, jsPDF, SheetJS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 
     <!-- Script -->
     <script src="script.js"></script>
